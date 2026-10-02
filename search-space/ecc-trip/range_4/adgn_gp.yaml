@@ -1,0 +1,49 @@
+method:  bayes
+program: sweep_run_gnn_gp.py
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  conv_layer:
+    values:
+      - ADGN
+  gnn_type: 
+    values:
+      - ADGN
+  num_layers:
+    min: 4
+    max: 6
+  hidden_dim:
+    min: 16
+    max: 128
+  lr:
+    min: 0.001
+    max: 0.01
+  weight_decay:
+    min: 0.0000000000001
+    max: 0.001
+  batch_size:
+    values: [4096]
+  epsilon:
+    min: 0.001
+    max: 0.5
+  gamma:
+    min: 0.001
+    max: 0.5
+  activ_fun:
+    values: ['tanh'] # leaky relu is not monotonic
+  graph_conv:
+    values: ['GCNConv']
+  bias:
+    values: [True]
+  train_weights:
+    values: [True]
+  weight_sharing:
+    values: [True]
+  task:
+    values:
+      - ecc
+  trip_transform:
+    value: True
+  k:
+    value: 4

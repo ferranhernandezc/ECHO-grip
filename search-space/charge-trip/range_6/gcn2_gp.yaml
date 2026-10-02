@@ -1,0 +1,36 @@
+method:  bayes
+program: sweep_run_gnn_gp.py
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  gnn_type: 
+    values:
+      - GNN
+  num_layers:
+    min: 6
+    max: 8
+  hidden_dim:
+    min: 16
+    max: 128
+  lr:
+    min: 0.0001
+    max: 0.01
+  weight_decay:
+    min: 0.00000001
+    max: 0.001
+  alpha:
+    min: 0.0
+    max: 0.9
+  batch_size:
+    values: [4096]
+  conv_layer:
+    values:
+      - GCN2Conv
+  task:
+    values:
+      - charge
+  trip_transform:
+    value: True
+  k:
+    value: 6

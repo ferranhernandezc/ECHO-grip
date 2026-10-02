@@ -1,0 +1,40 @@
+method: bayes
+program: sweep_run_gnn_gp.py
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  conv_layer:
+    values:
+      - GraphCON
+  gnn_type:
+    values:
+      - GraphCON
+  iterations:
+    min: 4
+    max: 6
+  hidden_dim:
+    min: 16
+    max: 128
+  lr:
+    min: 0.001
+    max: 0.01
+  batch_size:
+    values: [4096]
+  weight_decay:
+    min: 0.0000000000001
+    max: 0.001
+  epsilon:
+    min: 0.001
+    max: 1.0
+  activ_fun:
+    values: ['tanh']
+  task:
+    values:
+      - ecc
+      # - sssp
+      # - ecc
+  trip_transform:
+    value: True
+  k:
+    value: 4

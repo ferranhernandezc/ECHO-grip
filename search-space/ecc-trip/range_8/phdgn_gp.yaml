@@ -1,0 +1,73 @@
+method: bayes
+program: sweep_run_gnn_gp.py
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  conv_layer:
+    values:
+    - PHDGN
+  gnn_type:
+    values:
+    - PHDGN
+  num_layers:
+    min: 8
+    max: 10
+  hidden_dim:
+    min: 16
+    max: 128
+  lr:
+    min: 0.0001
+    max: 0.005
+  weight_decay:
+    min: 1.0e-13
+    max: 0.001
+  batch_size:
+    values:
+    - 4096
+  epsilon:
+    min: 0.0001
+    max: 1.0
+  alpha:
+    min: 0.01
+    max: 1.0
+  beta:
+    min: 0.01
+    max: 1.0
+  p_conv_mode:
+    values:
+    - naive
+    - gcn
+  q_conv_mode:
+    values:
+    - naive
+    - gcn
+  doubled_dim:
+    values:
+    - true
+    - false
+  final_state:
+    values:
+    - p
+    - q
+    - pq
+  dampening_mode:
+    values:
+    - param
+    - param+
+    - MLP4ReLU
+    - DGNReLU
+  external_mode:
+    values:
+    - MLP4Sin
+    - DGNtanh
+  activ_fun:
+    values:
+    - tanh
+  task:
+    values:
+    - ecc
+  trip_transform:
+    value: true
+  k:
+    value: 8

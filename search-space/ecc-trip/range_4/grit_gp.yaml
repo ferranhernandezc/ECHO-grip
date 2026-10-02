@@ -1,0 +1,50 @@
+method:  bayes
+program: sweep_run_gnn_gp.py
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  gnn_type: 
+    values:
+      - GNN
+  num_layers:
+    min: 4
+    max: 6
+  hidden_dim:
+    values: [16, 32, 64, 96, 128]
+  lr:
+    min: 0.0001
+    max: 0.001
+  weight_decay:
+    min: 0.0000000000001
+    max: 0.001
+  dropout_prob:
+    min: 0.0
+    max: 0.5
+  grit_num_heads:
+    values:
+      - 2
+  grit_attn_dropout:
+    min: 0.0
+    max: 0.5
+  grit_act:
+    values:
+      - relu
+  conv_layer:
+    values:
+      - GRIT
+  task:
+    values:
+      - ecc
+        # - sssp
+        # - charge
+  trip_transform:
+    value: True
+  k:
+    value: 4
+  activ_fun:
+    values: ['tanh']
+  batch_size:
+    value: 256
+  accumulate_grad_batches:
+    value: 16

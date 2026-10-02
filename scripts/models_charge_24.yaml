@@ -1,0 +1,17 @@
+iterators:
+  k: [2, 4]
+  trip_transform: [True]
+  task: [charge]
+
+groups:
+  - gnn_type: ADGN
+  - gnn_type: GNN
+    conv_layer: GCNConv
+  - gnn_type: GNN
+    conv_layer: GCN2Conv
+  - gnn_type: GNN
+    conv_layer: GINConv
+  - gnn_type: GraphCON
+  - gnn_type: PHDGN
+  - gnn_type: SWAN
+  

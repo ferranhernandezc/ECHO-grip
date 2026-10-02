@@ -1,0 +1,14 @@
+# Example sweep YAML for use with `scripts/eval_best.py` or to guide selection
+# This file shows a minimal `iterators` + `groups` structure consumed by the
+# evaluation tooling. Use it as a template for selecting groups from a
+# wandb/csv export.
+
+iterators:
+  conv_layer: [GCNConv]
+  k: [2]
+
+groups:
+  - task: ecc
+    gnn_type: gcn
+    conv_layer: GCNConv
+    k: 2
